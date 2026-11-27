@@ -1,1122 +1,784 @@
-/* =========================================================
-   GOOGLE SHEETS
-========================================================= */
+// ======================================================
+// แบบทดสอบหลังเรียน - 15 ข้อ
+// ======================================================
 
-const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyQmFtZ47mGLUKLq-lEmPu8mair5KvveIwizLnY3jEgohWbmDUG2awEJ8svp0ED_oNELQ/exec";
-
-
-/* =========================================================
-   RESPONSIVE SCALE
-   ทำให้เว็บ 1920 x 1080 ย่อทั้งชุดตามพื้นที่ Google Sites
-========================================================= */
-
-function resizeApp() {
-
-    const appStage =
-        document.getElementById("appStage");
-
-    const quizScreen =
-        document.getElementById("quizScreen");
-
-    const loginScreen =
-        document.getElementById("loginScreen");
+// ===============================
+// Google Apps Script
+// ===============================
+const SCRIPT_URL =
+    "https://script.google.com/macros/s/AKfycbzFDjvVyxmArAkoRX27WOfJCJHcDQmlMaI5nQ6Ev-rlzi4awL7ooGG-pUdKD2t7lk6tSA/exec";
 
 
-    if (!appStage) return;
-
-
-    const availableWidth =
-        window.innerWidth;
-
-    const availableHeight =
-        window.innerHeight;
-
-
-    const scaleX =
-        availableWidth / 1920;
-
-    const scaleY =
-        availableHeight / 1080;
-
-
-    const scale =
-        Math.min(scaleX, scaleY);
-
-
-    quizScreen.style.transform =
-        `scale(${scale})`;
-
-    loginScreen.style.transform =
-        `scale(${scale})`;
-}
-
-
-/* คำนวณครั้งแรก */
-
-window.addEventListener(
-    "load",
-    resizeApp
-);
-
-
-/* คำนวณเมื่อขนาดหน้าต่างเปลี่ยน */
-
-window.addEventListener(
-    "resize",
-    resizeApp
-);
-
-
-/* =========================================================
-   SOUND
-========================================================= */
-
+// ===============================
+// เสียงเอฟเฟกต์
+// ===============================
 const sounds = {
-
-    wrong:
-        new Audio(
-            "sounds/freesound_community-wrong-47985.mp3"
-        ),
-
-    correct:
-        new Audio(
-            "sounds/dragon-studio-correct.mp3"
-        ),
-
-    finish:
-        new Audio(
-            "sounds/freesound_community-game-start-6104.mp3"
-        ),
-
-    click:
-        new Audio(
-            "sounds/matthewvakaliuk73627-mouse-click-290204.mp3"
-        )
-
+    wrong: new Audio("sounds/freesound_community-wrong-47985.mp3"),
+    correct: new Audio("sounds/dragon-studio-correct.mp3"),
+    finish: new Audio("sounds/freesound_community-game-start-6104.mp3"),
+    click: new Audio("sounds/matthewvakaliuk73627-mouse-click-290204.mp3")
 };
 
 
+// ป้องกันเสียงกระตุก/ซ้อนกัน
 function playSound(sound) {
-
-    if (!sound) return;
-
-
     try {
-
+        sound.pause();
         sound.currentTime = 0;
 
-        const promise =
-            sound.play();
+        const playPromise = sound.play();
 
-        if (promise !== undefined) {
-
-            promise.catch(
-                () => {}
-            );
-
+        if (playPromise !== undefined) {
+            playPromise.catch(() => {});
         }
-
     } catch (error) {
-
-        console.log(
-            "Sound error:",
-            error
-        );
-
+        console.log("ไม่สามารถเล่นเสียงได้", error);
     }
-
 }
 
 
-/* =========================================================
-   QUESTIONS
-========================================================= */
+// ===============================
+// ข้อมูลคำถาม
+// ===============================
 
 const questions = [
 
+    // --------------------------------
+    // ข้อ 1
+    // --------------------------------
     {
         type: "text",
-
-        question:
-            'จงหาปุ่ม <span>"ร"</span> บนแป้นพิมพ์',
-
-        subtitle:
-            "ค้นหาปุ่ม แล้วพิมพ์ตัวอักษรลงในช่องคำตอบ",
-
+        question: 'จงหาปุ่ม <span>"ร"</span> บนแป้นพิมพ์',
         answer: "ร",
-
-        image:
-            "images/keyboard_q1.png"
+        keyboard: "images/keyboard_q1.png"
     },
 
-
+    // --------------------------------
+    // ข้อ 2
+    // --------------------------------
     {
         type: "text",
-
-        question:
-            'จงหาปุ่ม <span>"ห"</span> บนแป้นพิมพ์',
-
-        subtitle:
-            "ค้นหาปุ่ม แล้วพิมพ์ตัวอักษรลงในช่องคำตอบ",
-
+        question: 'จงหาปุ่ม <span>"ห"</span> บนแป้นพิมพ์',
         answer: "ห",
-
-        image:
-            "images/keyboard_q2.png"
+        keyboard: "images/keyboard_q2.png"
     },
 
-
+    // --------------------------------
+    // ข้อ 3
+    // --------------------------------
     {
         type: "text",
-
-        question:
-            'จงหาปุ่ม <span>"ท"</span> บนแป้นพิมพ์',
-
-        subtitle:
-            "ค้นหาปุ่ม แล้วพิมพ์ตัวอักษรลงในช่องคำตอบ",
-
+        question: 'จงหาปุ่ม <span>"ท"</span> บนแป้นพิมพ์',
         answer: "ท",
-
-        image:
-            "images/keyboard_q3.png"
+        keyboard: "images/keyboard_q3.png"
     },
 
-
+    // --------------------------------
+    // ข้อ 4
+    // --------------------------------
     {
         type: "text",
-
-        question:
-            'จงหาปุ่ม <span>"ไ"</span> บนแป้นพิมพ์',
-
-        subtitle:
-            "ค้นหาปุ่ม แล้วพิมพ์ตัวอักษรลงในช่องคำตอบ",
-
+        question: 'จงหาปุ่ม <span>"ไ"</span> บนแป้นพิมพ์',
         answer: "ไ",
-
-        image:
-            "images/keyboard_q4.png"
+        keyboard: "images/keyboard_q4.png"
     },
 
-
+    // --------------------------------
+    // ข้อ 5
+    // --------------------------------
     {
         type: "text",
-
-        question:
-            'จงหาปุ่ม <span>"ถ"</span> บนแป้นพิมพ์',
-
-        subtitle:
-            "ค้นหาปุ่ม แล้วพิมพ์ตัวอักษรลงในช่องคำตอบ",
-
+        question: 'จงหาปุ่ม <span>"ถ"</span> บนแป้นพิมพ์',
         answer: "ถ",
-
-        image:
-            "images/keyboard_q5.png"
+        keyboard: "images/keyboard_q5.png"
     },
 
-
+    // --------------------------------
+    // ข้อ 6
+    // --------------------------------
     {
         type: "text",
-
-        question:
-            'จงหาปุ่ม <span>"ต"</span> บนแป้นพิมพ์',
-
-        subtitle:
-            "ค้นหาปุ่ม แล้วพิมพ์ตัวอักษรลงในช่องคำตอบ",
-
+        question: 'จงหาปุ่ม <span>"ต"</span> บนแป้นพิมพ์',
         answer: "ต",
-
-        image:
-            "images/keyboard_q6.png"
+        keyboard: "images/keyboard_q6.png"
     },
 
-
+    // --------------------------------
+    // ข้อ 7
+    // --------------------------------
     {
         type: "text",
-
-        question:
-            'จงหาปุ่ม <span>"น"</span> บนแป้นพิมพ์',
-
-        subtitle:
-            "ค้นหาปุ่ม แล้วพิมพ์ตัวอักษรลงในช่องคำตอบ",
-
+        question: 'จงหาปุ่ม <span>"น"</span> บนแป้นพิมพ์',
         answer: "น",
-
-        image:
-            "images/keyboard_q7.png"
+        keyboard: "images/keyboard_q7.png"
     },
 
-
+    // --------------------------------
+    // ข้อ 8
+    // --------------------------------
     {
         type: "text",
-
-        question:
-            'จงหาปุ่ม <span>"ข"</span> บนแป้นพิมพ์',
-
-        subtitle:
-            "ค้นหาปุ่ม แล้วพิมพ์ตัวอักษรลงในช่องคำตอบ",
-
+        question: 'จงหาปุ่ม <span>"ข"</span> บนแป้นพิมพ์',
         answer: "ข",
-
-        image:
-            "images/keyboard_q8.png"
+        keyboard: "images/keyboard_q8.png"
     },
 
-
+    // --------------------------------
+    // ข้อ 9
+    // --------------------------------
     {
         type: "text",
-
-        question:
-            'จงหาปุ่ม <span>"ช"</span> บนแป้นพิมพ์',
-
-        subtitle:
-            "ค้นหาปุ่ม แล้วพิมพ์ตัวอักษรลงในช่องคำตอบ",
-
+        question: 'จงหาปุ่ม <span>"ช"</span> บนแป้นพิมพ์',
         answer: "ช",
-
-        image:
-            "images/keyboard_q9.png"
+        keyboard: "images/keyboard_q9.png"
     },
 
-
+    // --------------------------------
+    // ข้อ 10
+    // --------------------------------
     {
         type: "text",
-
-        question:
-            'จงหาปุ่ม <span>"ะ"</span> บนแป้นพิมพ์',
-
-        subtitle:
-            "ค้นหาปุ่ม แล้วพิมพ์ตัวอักษรลงในช่องคำตอบ",
-
+        question: 'จงหาปุ่ม <span>"ะ"</span> บนแป้นพิมพ์',
         answer: "ะ",
-
-        image:
-            "images/keyboard_q10.png"
+        keyboard: "images/keyboard_q10.png"
     },
 
+    // ==================================================
+    // ปุ่มพิเศษ ข้อ 11–15
+    // ==================================================
 
+    // --------------------------------
+    // ข้อ 11
+    // --------------------------------
     {
         type: "choice",
-
-        question:
-            "ปุ่มใดใช้สำหรับขึ้นบรรทัดใหม่หรือยืนยันคำสั่ง",
-
-        subtitle:
-            "เลือกคำตอบที่ถูกต้อง",
-
+        question: 'ถ้าต้องการขึ้นบรรทัดใหม่ ควรกดปุ่มใด',
+        keyboard: "images/keyboard_q11.png",
         choices: [
             "Enter",
             "Spacebar",
             "Backspace"
         ],
-
-        answer: "Enter",
-
-        image:
-            "images/keyboard_q11.png"
+        answer: "Enter"
     },
 
-
+    // --------------------------------
+    // ข้อ 12
+    // --------------------------------
     {
         type: "choice",
-
-        question:
-            "ปุ่มใดใช้สำหรับเว้นวรรคระหว่างคำ",
-
-        subtitle:
-            "เลือกคำตอบที่ถูกต้อง",
-
+        question: 'ถ้าต้องการเว้นวรรคระหว่างคำ ควรกดปุ่มใด',
+        keyboard: "images/keyboard_q12.png",
         choices: [
             "Spacebar",
             "Enter",
             "Shift"
         ],
-
-        answer: "Spacebar",
-
-        image:
-            "images/keyboard_q12.png"
+        answer: "Spacebar"
     },
 
-
+    // --------------------------------
+    // ข้อ 13
+    // --------------------------------
     {
         type: "choice",
-
-        question:
-            "ปุ่มใดใช้สำหรับลบตัวอักษร",
-
-        subtitle:
-            "เลือกคำตอบที่ถูกต้อง",
-
+        question: 'ถ้าต้องการลบตัวอักษรที่พิมพ์ผิด ควรกดปุ่มใด',
+        keyboard: "images/keyboard_q13.png",
         choices: [
             "Backspace",
             "Enter",
             "Spacebar"
         ],
-
-        answer: "Backspace",
-
-        image:
-            "images/keyboard_q13.png"
+        answer: "Backspace"
     },
 
-
+    // --------------------------------
+    // ข้อ 14
+    // --------------------------------
     {
         type: "choice",
-
-        question:
-            "ปุ่มใดใช้ร่วมกับตัวอักษรเพื่อพิมพ์ตัวพิมพ์ใหญ่",
-
-        subtitle:
-            "เลือกคำตอบที่ถูกต้อง",
-
+        question: 'ถ้าต้องการพิมพ์ตัวอักษรด้านบน ควรกดปุ่มใด',
+        keyboard: "images/keyboard_q14.png",
         choices: [
             "Shift",
             "Enter",
             "Backspace"
         ],
-
-        answer: "Shift",
-
-        image:
-            "images/keyboard_q14.png"
+        answer: "Shift"
     },
 
-
+    // --------------------------------
+    // ข้อ 15
+    // --------------------------------
     {
         type: "choice",
-
-        question:
-            "ปุ่มใดใช้เปิดหรือปิดการพิมพ์ตัวเลข",
-
-        subtitle:
-            "เลือกคำตอบที่ถูกต้อง",
-
+        question: 'ปุ่มใดใช้สำหรับเปิดหรือปิดการพิมพ์ตัวเลข',
+        keyboard: "images/keyboard_q15.png",
         choices: [
             "Num Lock",
             "Shift",
             "Spacebar"
         ],
-
-        answer: "Num Lock",
-
-        image:
-            "images/keyboard_q15.png"
+        answer: "Num Lock"
     }
 
 ];
 
 
-/* =========================================================
-   VARIABLES
-========================================================= */
-
-const TOTAL_QUESTIONS =
-    questions.length;
-
-const TOTAL_TIME =
-    5 * 60;
-
+// ======================================================
+// ตัวแปรระบบ
+// ======================================================
 
 let currentQuestion = 0;
-
 let score = 0;
 
-let selectedChoice = "";
+const TOTAL_QUESTIONS = questions.length;
 
-let isAnswering = false;
+// เวลา 5 นาที
+const TOTAL_TIME = 300;
 
-let quizFinished = false;
+let time = TOTAL_TIME;
+let timeUsed = 0;
 
 let timerInterval = null;
 
-let timeLeft = TOTAL_TIME;
+let isAnswering = false;
+let quizFinished = false;
 
-let timeUsed = 0;
+let selectedChoice = "";
 
 
-/* =========================================================
-   DOM
-========================================================= */
-
-const loginScreen =
-    document.getElementById(
-        "loginScreen"
-    );
-
-const quizScreen =
-    document.getElementById(
-        "quizScreen"
-    );
-
-const numberInput =
-    document.getElementById(
-        "numberInput"
-    );
-
-const classInput =
-    document.getElementById(
-        "classInput"
-    );
-
-const startQuizBtn =
-    document.getElementById(
-        "startQuizBtn"
-    );
-
-const loginError =
-    document.getElementById(
-        "loginError"
-    );
-
-const frameTitle =
-    document.getElementById(
-        "frameTitle"
-    );
-
-const questionTitle =
-    document.getElementById(
-        "questionTitle"
-    );
-
-const questionSubtitle =
-    document.getElementById(
-        "questionSubtitle"
-    );
-
-const keyboardImage =
-    document.getElementById(
-        "keyboardImage"
-    );
-
-const answerArea =
-    document.getElementById(
-        "answerArea"
-    );
-
-const answerInput =
-    document.getElementById(
-        "answerInput"
-    );
-
-const choiceArea =
-    document.getElementById(
-        "choiceArea"
-    );
+// ======================================================
+// ดึง Element จาก HTML
+// ======================================================
 
 const submitBtn =
-    document.getElementById(
-        "submitBtn"
-    );
-
-const popupMessage =
-    document.getElementById(
-        "popupMessage"
-    );
+    document.querySelector(".submit-btn");
 
 const progressFill =
-    document.getElementById(
-        "progressFill"
-    );
+    document.querySelector(".progress-fill");
 
 const timerText =
-    document.getElementById(
-        "timerText"
-    );
+    document.querySelector(".timer-text");
+
+const popup =
+    document.getElementById("popupMessage");
+
+const answerInput =
+    document.getElementById("answerInput");
+
+const answerArea =
+    document.querySelector(".answer-area");
+
+const choiceArea =
+    document.getElementById("choiceArea");
+
+const frameTitle =
+    document.querySelector(".frame-title");
+
+const questionTitle =
+    document.querySelector(".question-title");
+
+const questionSubtitle =
+    document.querySelector(".question-subtitle");
+
+const keyboardImage =
+    document.querySelector(".keyboard-image");
 
 
-/* =========================================================
-   START QUIZ
-========================================================= */
+// ======================================================
+// ตรวจสอบ Element
+// ======================================================
 
-function startQuiz() {
+if (!submitBtn) {
+    console.error("ไม่พบ .submit-btn");
+}
 
-    const studentNumber =
-        numberInput.value.trim();
+if (!answerInput) {
+    console.error("ไม่พบ #answerInput");
+}
 
-    const studentClass =
-        classInput.value;
+if (!answerArea) {
+    console.error("ไม่พบ .answer-area");
+}
 
-
-    if (
-        studentNumber === "" ||
-        studentClass === ""
-    ) {
-
-        loginError.style.display =
-            "block";
-
-        return;
-
-    }
-
-
-    loginError.style.display =
-        "none";
-
-
-    localStorage.setItem(
-        "studentNumber",
-        studentNumber
-    );
-
-    localStorage.setItem(
-        "studentClass",
-        studentClass
-    );
-
-
-    loginScreen.style.display =
-        "none";
-
-    quizScreen.style.display =
-        "block";
-
-
-    currentQuestion = 0;
-
-    score = 0;
-
-    selectedChoice = "";
-
-    quizFinished = false;
-
-    timeLeft = TOTAL_TIME;
-
-    timeUsed = 0;
-
-
-    resizeApp();
-
-    loadQuestion();
-
-    startTimer();
-
+if (!choiceArea) {
+    console.error("ไม่พบ #choiceArea");
 }
 
 
-/* =========================================================
-   START BUTTON
-========================================================= */
-
-startQuizBtn.addEventListener(
-    "click",
-    startQuiz
-);
-
-
-/* =========================================================
-   ENTER LOGIN
-========================================================= */
-
-numberInput.addEventListener(
-    "keydown",
-    function(event) {
-
-        if (
-            event.key === "Enter"
-        ) {
-
-            startQuiz();
-
-        }
-
-    }
-);
-
-
-/* =========================================================
-   LOAD QUESTION
-========================================================= */
+// ======================================================
+// โหลดคำถาม
+// ======================================================
 
 function loadQuestion() {
 
-    const q =
-        questions[currentQuestion];
+    if (currentQuestion >= TOTAL_QUESTIONS) {
+        finishQuiz(false);
+        return;
+    }
 
+    const q = questions[currentQuestion];
 
+    // --------------------------------
+    // สถานะเริ่มตอบข้อใหม่
+    // --------------------------------
     isAnswering = false;
-
     selectedChoice = "";
 
-
+    // --------------------------------
+    // หัวข้อข้อ
+    // --------------------------------
     frameTitle.textContent =
         `ข้อที่ ${currentQuestion + 1} / ${TOTAL_QUESTIONS}`;
 
+    // --------------------------------
+    // คำถาม
+    // --------------------------------
+    questionTitle.innerHTML = q.question;
 
-    questionTitle.innerHTML =
-        q.question;
+    // --------------------------------
+    // คำอธิบาย
+    // --------------------------------
+    if (q.type === "text") {
 
+        questionSubtitle.textContent =
+            "ค้นหาปุ่ม แล้วพิมพ์ตัวอักษรลงในช่องคำตอบ";
 
-    questionSubtitle.textContent =
-        q.subtitle;
+    } else {
 
+        questionSubtitle.textContent =
+            "เลือกปุ่มที่คิดว่าถูกต้อง แล้วกดส่งคำตอบ";
+    }
 
-    keyboardImage.src =
-        q.image;
+    // --------------------------------
+    // รูปแป้นพิมพ์
+    // --------------------------------
+    keyboardImage.src = q.keyboard;
 
-
+    // --------------------------------
+    // Progress Bar
+    // --------------------------------
     const progress =
-        ((currentQuestion + 1) /
-            TOTAL_QUESTIONS) * 100;
-
+        ((currentQuestion + 1) / TOTAL_QUESTIONS) * 100;
 
     progressFill.style.width =
-        progress + "%";
+        `${progress}%`;
 
 
-    if (
-        q.type === "text"
-    ) {
+    // ==================================================
+    // ข้อแบบพิมพ์คำตอบ
+    // ==================================================
 
-        answerArea.style.display =
-            "flex";
+    if (q.type === "text") {
 
-        choiceArea.style.display =
-            "none";
+        answerArea.style.display = "flex";
 
+        choiceArea.style.display = "none";
 
-        answerInput.value =
-            "";
+        // ล้างคำตอบเก่า
+        answerInput.value = "";
 
-        answerInput.disabled =
-            false;
+        // เปิดช่อง
+        answerInput.disabled = false;
 
+        // เอาสถานะ selected ออก
+        selectedChoice = "";
 
-        setTimeout(
-            function() {
+        // เปิดปุ่มส่ง
+        submitBtn.disabled = false;
 
-                answerInput.focus();
-
-            },
-            100
-        );
+        // ให้เคอร์เซอร์อยู่ในช่องทันที
+        setTimeout(() => {
+            answerInput.focus();
+        }, 100);
 
     }
 
+
+    // ==================================================
+    // ข้อแบบเลือกตัวเลือก
+    // ==================================================
 
     else {
 
-        answerArea.style.display =
-            "none";
+        answerArea.style.display = "none";
 
-        choiceArea.style.display =
-            "flex";
+        choiceArea.style.display = "flex";
 
+        // ล้างตัวเลือกเดิม
+        choiceArea.innerHTML = "";
 
-        choiceArea.innerHTML =
-            "";
+        selectedChoice = "";
 
+        // สร้างปุ่มตัวเลือก
+        q.choices.forEach((choice) => {
 
-        q.choices.forEach(
-            function(choice) {
+            const button =
+                document.createElement("button");
 
-                const button =
-                    document.createElement(
-                        "button"
-                    );
+            button.type = "button";
 
+            button.className = "choice-btn";
 
-                button.type =
-                    "button";
+            button.textContent = choice;
 
-                button.className =
-                    "choice-btn";
+            button.dataset.value = choice;
 
-                button.textContent =
-                    choice;
+            button.addEventListener("click", () => {
 
+                if (isAnswering || quizFinished) {
+                    return;
+                }
 
-                button.addEventListener(
-                    "click",
-                    function() {
+                // เอา selected จากทุกปุ่มออก
+                const allButtons =
+                    choiceArea.querySelectorAll(".choice-btn");
 
-                        if (
-                            isAnswering
-                        ) return;
+                allButtons.forEach((btn) => {
+                    btn.classList.remove("selected");
+                });
 
+                // เลือกปุ่มนี้
+                button.classList.add("selected");
 
-                        playSound(
-                            sounds.click
-                        );
+                selectedChoice = choice;
 
+            });
 
-                        document
-                            .querySelectorAll(
-                                ".choice-btn"
-                            )
-                            .forEach(
-                                function(btn) {
+            choiceArea.appendChild(button);
 
-                                    btn.classList
-                                        .remove(
-                                            "selected"
-                                        );
+        });
 
-                                }
-                            );
-
-
-                        button.classList.add(
-                            "selected"
-                        );
-
-
-                        selectedChoice =
-                            choice;
-
-                    }
-                );
-
-
-                choiceArea.appendChild(
-                    button
-                );
-
-            }
-        );
+        // เปิดปุ่มส่ง
+        submitBtn.disabled = false;
 
     }
 
 }
 
 
-/* =========================================================
-   TIMER
-========================================================= */
+// ======================================================
+// Timer
+// ======================================================
+
+function updateTimer() {
+
+    timerText.textContent =
+        formatTime(time);
+
+}
+
+
+// ======================================================
+// เริ่ม Timer
+// ======================================================
 
 function startTimer() {
 
-    clearInterval(
-        timerInterval
-    );
+    // กัน timer ซ้อน
+    if (timerInterval) {
+        clearInterval(timerInterval);
+    }
 
+    updateTimer();
 
-    timeLeft =
-        TOTAL_TIME;
+    timerInterval = setInterval(() => {
 
-    timeUsed =
-        0;
+        if (quizFinished) {
+            clearInterval(timerInterval);
+            return;
+        }
 
+        time--;
 
-    updateTimerDisplay();
+        timeUsed++;
 
+        updateTimer();
 
-    timerInterval =
-        setInterval(
-            function() {
+        // หมดเวลา
+        if (time <= 0) {
 
-                if (
-                    quizFinished
-                ) {
+            time = 0;
 
-                    clearInterval(
-                        timerInterval
-                    );
+            updateTimer();
 
-                    return;
+            clearInterval(timerInterval);
 
-                }
+            finishQuiz(true);
 
+        }
 
-                timeLeft--;
-
-                timeUsed++;
-
-
-                updateTimerDisplay();
-
-
-                if (
-                    timeLeft <= 0
-                ) {
-
-                    clearInterval(
-                        timerInterval
-                    );
-
-                    finishQuiz(
-                        true
-                    );
-
-                }
-
-            },
-            1000
-        );
+    }, 1000);
 
 }
 
 
-/* =========================================================
-   TIMER DISPLAY
-========================================================= */
+// ======================================================
+// แปลงวินาทีเป็น MM:SS
+// ======================================================
 
-function updateTimerDisplay() {
+function formatTime(seconds) {
 
     const minutes =
-        Math.floor(
-            timeLeft / 60
-        );
+        Math.floor(seconds / 60);
 
-    const seconds =
-        timeLeft % 60;
+    const remainingSeconds =
+        seconds % 60;
 
-
-    timerText.textContent =
-        String(minutes)
-            .padStart(2, "0")
-        + ":"
-        + String(seconds)
-            .padStart(2, "0");
+    return (
+        String(minutes).padStart(2, "0") +
+        ":" +
+        String(remainingSeconds).padStart(2, "0")
+    );
 
 }
 
 
-/* =========================================================
-   CHECK ANSWER
-========================================================= */
+// ======================================================
+// แสดง Popup
+// ======================================================
+
+function showPopup(message, type) {
+
+    popup.textContent = message;
+
+    popup.classList.remove(
+        "correct",
+        "wrong",
+        "show"
+    );
+
+    if (type) {
+        popup.classList.add(type);
+    }
+
+    // บังคับให้ animation เริ่มใหม่
+    void popup.offsetWidth;
+
+    popup.classList.add("show");
+
+}
+
+
+// ======================================================
+// ซ่อน Popup
+// ======================================================
+
+function hidePopup() {
+
+    popup.classList.remove("show");
+
+}
+
+
+// ======================================================
+// ตรวจคำตอบ
+// ======================================================
 
 function checkAnswer() {
 
-    if (isAnswering) return;
+    // ป้องกันการกดซ้ำ
+    if (isAnswering || quizFinished) {
+        return;
+    }
 
-    if (quizFinished) return;
-
-
-    const q =
-        questions[currentQuestion];
-
+    const q = questions[currentQuestion];
 
     let userAnswer = "";
 
 
-    if (
-        q.type === "text"
-    ) {
+    // ==================================================
+    // ถ้าเป็นข้อพิมพ์
+    // ==================================================
+
+    if (q.type === "text") {
 
         userAnswer =
             answerInput.value.trim();
 
+        // ยังไม่ได้ตอบ
+        if (userAnswer === "") {
+
+            return;
+        }
+
     }
+
+
+    // ==================================================
+    // ถ้าเป็นข้อเลือก
+    // ==================================================
 
     else {
 
-        userAnswer =
-            selectedChoice;
+        userAnswer = selectedChoice;
+
+        // ยังไม่ได้เลือก
+        if (!userAnswer) {
+
+            return;
+        }
 
     }
 
 
-    if (
-        userAnswer === ""
-    ) {
-
-        return;
-
-    }
-
+    // ==================================================
+    // ล็อกคำตอบ
+    // ==================================================
 
     isAnswering = true;
 
-    submitBtn.disabled =
-        true;
+    // ปิดปุ่มส่ง
+    submitBtn.disabled = true;
 
 
-    const correct =
+    // ปิดช่องพิมพ์
+    if (q.type === "text") {
+        answerInput.disabled = true;
+    }
+
+
+    // ==================================================
+    // ตรวจคำตอบ
+    // ==================================================
+
+    const isCorrect =
         userAnswer === q.answer;
 
 
-    if (correct) {
+    // ==================================================
+    // ตอบถูก
+    // ==================================================
+
+    if (isCorrect) {
 
         score++;
 
-        playSound(
-            sounds.correct
-        );
+        playSound(sounds.correct);
 
         showPopup(
-            "ตอบถูกต้อง",
+            "ตอบถูกต้อง ✓",
             "correct"
         );
 
     }
 
+
+    // ==================================================
+    // ตอบผิด
+    // ==================================================
+
     else {
 
-        playSound(
-            sounds.wrong
-        );
+        playSound(sounds.wrong);
 
         showPopup(
-            "ตอบไม่ถูกต้อง",
+            "ตอบไม่ถูกต้อง ✗",
             "wrong"
         );
 
     }
 
 
-    setTimeout(
-        function() {
+    // ==================================================
+    // ไปข้อถัดไป
+    // ==================================================
 
-            hidePopup();
+    setTimeout(() => {
 
+        hidePopup();
 
-            submitBtn.disabled =
-                false;
+        currentQuestion++;
 
+        if (currentQuestion >= TOTAL_QUESTIONS) {
 
-            currentQuestion++;
+            finishQuiz(false);
 
+        } else {
 
-            if (
-                currentQuestion >=
-                TOTAL_QUESTIONS
-            ) {
+            loadQuestion();
 
-                finishQuiz(
-                    false
-                );
+        }
 
-            }
-
-            else {
-
-                loadQuestion();
-
-            }
-
-        },
-        1000
-    );
+    }, 1000);
 
 }
 
 
-/* =========================================================
-   SUBMIT
-========================================================= */
+// ======================================================
+// เสียงคลิก + ตรวจคำตอบ
+// ======================================================
 
-submitBtn.addEventListener(
-    "click",
-    function() {
+submitBtn.addEventListener("click", () => {
 
-        if (isAnswering) return;
+    if (isAnswering || quizFinished) {
+        return;
+    }
 
-        playSound(
-            sounds.click
-        );
+    // เสียงคลิกส่งคำตอบ
+    playSound(sounds.click);
+
+    checkAnswer();
+
+});
+
+
+// ======================================================
+// กด Enter เพื่อส่งคำตอบ
+// ======================================================
+
+answerInput.addEventListener("keydown", (event) => {
+
+    if (event.key === "Enter") {
+
+        event.preventDefault();
+
+        if (isAnswering || quizFinished) {
+            return;
+        }
+
+        // เสียงคลิก
+        playSound(sounds.click);
 
         checkAnswer();
 
     }
-);
+
+});
 
 
-/* =========================================================
-   ENTER TO SUBMIT
-========================================================= */
+// ======================================================
+// จบแบบทดสอบ
+// ======================================================
 
-answerInput.addEventListener(
-    "keydown",
-    function(event) {
+function finishQuiz(timeUp = false) {
 
-        if (
-            event.key === "Enter"
-        ) {
-
-            event.preventDefault();
-
-
-            if (
-                isAnswering
-            ) return;
-
-
-            playSound(
-                sounds.click
-            );
-
-
-            checkAnswer();
-
-        }
-
+    // ป้องกันเรียกซ้ำ
+    if (quizFinished) {
+        return;
     }
-);
-
-
-/* =========================================================
-   POPUP
-========================================================= */
-
-function showPopup(
-    message,
-    type
-) {
-
-    popupMessage.textContent =
-        message;
-
-
-    popupMessage.classList.remove(
-        "correct",
-        "wrong"
-    );
-
-
-    popupMessage.classList.add(
-        type
-    );
-
-
-    popupMessage.classList.add(
-        "show"
-    );
-
-}
-
-
-function hidePopup() {
-
-    popupMessage.classList.remove(
-        "show"
-    );
-
-}
-
-
-/* =========================================================
-   FINISH
-========================================================= */
-
-function finishQuiz(timeUp) {
-
-    if (
-        quizFinished
-    ) return;
-
 
     quizFinished = true;
 
-
-    clearInterval(
-        timerInterval
-    );
-
-
-    if (timeUp) {
-
-        timeUsed =
-            TOTAL_TIME;
-
+    // หยุด Timer
+    if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
     }
 
 
-    const formattedTime =
-        formatTime(
-            timeUsed
-        );
+    // ==============================================
+    // เวลาที่ใช้จริง
+    // ==============================================
 
+    const finalTime =
+        formatTime(timeUsed);
+
+
+    // ==============================================
+    // บันทึกคะแนน
+    // ==============================================
 
     localStorage.setItem(
         "score",
@@ -1124,102 +786,102 @@ function finishQuiz(timeUp) {
     );
 
 
+    // ==============================================
+    // บันทึกจำนวนข้อ
+    // ==============================================
+
     localStorage.setItem(
         "totalQuestions",
         TOTAL_QUESTIONS
     );
 
 
+    // ==============================================
+    // บันทึกเวลา
+    // ==============================================
+
     localStorage.setItem(
         "time",
-        formattedTime
+        finalTime
     );
 
 
-    localStorage.setItem(
-        "timeUsed",
-        formattedTime
-    );
-
+    // ==============================================
+    // บันทึกสถานะหมดเวลา
+    // ==============================================
 
     localStorage.setItem(
         "timeUp",
-        timeUp
-            ? "true"
-            : "false"
+        timeUp ? "true" : "false"
     );
 
 
-    playSound(
-        sounds.finish
-    );
+    // ==============================================
+    // เสียงจบแบบทดสอบ
+    // ==============================================
 
+    playSound(sounds.finish);
+
+
+    // ==============================================
+    // ส่งข้อมูลไป Google Sheets
+    // ==============================================
 
     sendResultToGoogleSheet(
-        timeUp,
-        formattedTime
+        score,
+        finalTime,
+        timeUp
     );
 
 
-    setTimeout(
-        function() {
+    // ==============================================
+    // ถ้าหมดเวลา
+    // ==============================================
+
+    if (timeUp) {
+
+        showPopup(
+            "หมดเวลา",
+            "wrong"
+        );
+
+        setTimeout(() => {
 
             window.location.href =
                 "result.html";
 
-        },
-        1200
-    );
-
-}
-
-
-/* =========================================================
-   FORMAT TIME
-========================================================= */
-
-function formatTime(
-    seconds
-) {
-
-    const minutes =
-        Math.floor(
-            seconds / 60
-        );
-
-    const secs =
-        seconds % 60;
-
-
-    return (
-        String(minutes)
-            .padStart(2, "0")
-        + ":"
-        + String(secs)
-            .padStart(2, "0")
-    );
-
-}
-
-
-/* =========================================================
-   GOOGLE SHEETS
-========================================================= */
-
-function sendResultToGoogleSheet(
-    timeUp,
-    formattedTime
-) {
-
-    if (
-        !SCRIPT_URL ||
-        SCRIPT_URL.includes("ใส่ URL")
-    ) {
-
-        console.log("ยังไม่ได้ใส่ SCRIPT_URL");
-        return;
+        }, 1200);
 
     }
+
+
+    // ==============================================
+    // ถ้าทำครบ
+    // ==============================================
+
+    else {
+
+        setTimeout(() => {
+
+            window.location.href =
+                "result.html";
+
+        }, 500);
+
+    }
+
+}
+
+
+/* ======================================================
+   ส่งผลไป Google Sheets
+====================================================== */
+
+function sendResultToGoogleSheet(
+    finalScore,
+    finalTime,
+    timeUp
+) {
 
     const data = {
 
@@ -1233,10 +895,10 @@ function sendResultToGoogleSheet(
             "ก่อนเรียน",
 
         score:
-            score,
+            finalScore,
 
         time:
-            formattedTime
+            finalTime
 
     };
 
@@ -1253,15 +915,106 @@ function sendResultToGoogleSheet(
         body: JSON.stringify(data)
 
     })
-    .then(function() {
+    .then(() => {
 
-        console.log("ส่งคะแนนก่อนเรียนเรียบร้อย");
+        console.log("ส่งข้อมูลก่อนเรียนเรียบร้อย");
 
     })
-    .catch(function(error) {
+    .catch((error) => {
 
         console.error("ส่งข้อมูลไม่สำเร็จ:", error);
 
     });
+
+}
+
+
+// ======================================================
+// เริ่มแบบทดสอบ
+// ======================================================
+;
+
+// ยังไม่เริ่ม Timer จนกว่าจะกรอกเลขที่และเลือกชั้น
+
+// ============================================
+// ระบบเลือกชั้น + เลขที่
+// ============================================
+
+const loginScreen =
+    document.getElementById("loginScreen");
+
+const quizScreen =
+    document.getElementById("quizScreen");
+
+const numberInput =
+    document.getElementById("numberInput");
+
+const classInput =
+    document.getElementById("classInput");
+
+const startQuizBtn =
+    document.getElementById("startQuizBtn");
+
+const loginError =
+    document.getElementById("loginError");
+
+
+startQuizBtn.addEventListener("click", startQuiz);
+
+
+function startQuiz() {
+
+    const studentNumber =
+        numberInput.value.trim();
+
+    const studentClass =
+        classInput.value;
+
+
+    // ตรวจสอบข้อมูล
+
+    if (
+        studentNumber === "" ||
+        studentClass === ""
+    ) {
+
+        loginError.style.display = "block";
+
+        return;
+
+    }
+
+
+    loginError.style.display = "none";
+
+
+    // เก็บข้อมูลนักเรียน
+
+    localStorage.setItem(
+        "studentNumber",
+        studentNumber
+    );
+
+    localStorage.setItem(
+        "studentClass",
+        studentClass
+    );
+
+
+    // ซ่อนหน้าล็อกอิน
+
+    loginScreen.style.display = "none";
+
+
+    // แสดงหน้าข้อสอบ
+
+    quizScreen.style.display = "block";
+
+
+    // เริ่มข้อสอบ
+
+    loadQuestion();
+
+    startTimer();
 
 }

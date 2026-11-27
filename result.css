@@ -33,7 +33,7 @@ body {
     left: 0;
     top: 0;
 
-    z-index: -1;
+    z-index: 0;
 }
 
 
@@ -69,7 +69,7 @@ body {
 .result-title {
     position: absolute;
 
-    top: 285px;
+    top: 340px;
     left: 50%;
 
     transform: translateX(-50%);
@@ -99,7 +99,7 @@ body {
 .score-label {
     position: absolute;
 
-    top: 390px;
+    top: 420px;
     left: 50%;
 
     transform: translateX(-50%);
@@ -124,7 +124,7 @@ body {
 .score-value {
     position: absolute;
 
-    top: 435px;
+    top: 480px;
     left: 50%;
 
     transform: translateX(-50%);
@@ -153,7 +153,7 @@ body {
 .time-label {
     position: absolute;
 
-    top: 540px;
+    top: 570px;
     left: 50%;
 
     transform: translateX(-50%);
@@ -178,7 +178,7 @@ body {
 .time-value {
     position: absolute;
 
-    top: 585px;
+    top: 625px;
     left: 50%;
 
     transform: translateX(-50%);
@@ -207,8 +207,8 @@ body {
 .result-message {
     position: absolute;
 
-    top: 680px;
-    left: 50%;
+    top: 700px;
+    left: 49.5%;
 
     transform: translateX(-50%);
 
