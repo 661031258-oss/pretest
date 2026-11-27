@@ -1,0 +1,227 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Mali', sans-serif;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    position: relative;
+    background: #000;
+}
+
+
+/* =====================================================
+   พื้นหลัง
+   เหมือนหน้าแบบทดสอบ
+===================================================== */
+
+.background {
+    position: absolute;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    left: 0;
+    top: 0;
+
+    z-index: -1;
+}
+
+
+/* =====================================================
+   กรอบผลการทดสอบ
+   ใช้ขนาดเดียวกับกรอบหน้าแบบทดสอบ
+===================================================== */
+
+.result-frame {
+    position: absolute;
+
+    left: 50%;
+    top: -140px;
+
+    transform: translateX(-50%);
+
+    width: 1900px;
+
+    z-index: 10;
+}
+
+
+.frame-image {
+    width: 100%;
+    display: block;
+}
+
+
+/* =====================================================
+   หัวข้อ
+===================================================== */
+
+.result-title {
+    position: absolute;
+
+    top: 285px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: 1000px;
+
+    text-align: center;
+
+    font-size: 48px;
+    font-weight: bold;
+
+    color: #4b2b14;
+
+    text-shadow:
+        2px 2px #e2b36a;
+
+    white-space: nowrap;
+
+    z-index: 20;
+}
+
+
+/* =====================================================
+   คะแนนที่ได้
+===================================================== */
+
+.score-label {
+    position: absolute;
+
+    top: 390px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: 700px;
+
+    text-align: center;
+
+    font-size: 34px;
+    font-weight: bold;
+
+    color: #4b2b14;
+
+    z-index: 20;
+}
+
+
+/* =====================================================
+   คะแนน
+===================================================== */
+
+.score-value {
+    position: absolute;
+
+    top: 435px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: 700px;
+
+    text-align: center;
+
+    font-size: 64px;
+    line-height: 1.1;
+
+    font-weight: bold;
+
+    color: #e53935;
+
+    white-space: nowrap;
+
+    z-index: 20;
+}
+
+
+/* =====================================================
+   ใช้เวลา
+===================================================== */
+
+.time-label {
+    position: absolute;
+
+    top: 540px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: 700px;
+
+    text-align: center;
+
+    font-size: 34px;
+    font-weight: bold;
+
+    color: #4b2b14;
+
+    z-index: 20;
+}
+
+
+/* =====================================================
+   เวลา
+===================================================== */
+
+.time-value {
+    position: absolute;
+
+    top: 585px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: 700px;
+
+    text-align: center;
+
+    font-size: 52px;
+    line-height: 1.1;
+
+    font-weight: bold;
+
+    color: #4b2b14;
+
+    white-space: nowrap;
+
+    z-index: 20;
+}
+
+
+/* =====================================================
+   ข้อความประเมินผล
+===================================================== */
+
+.result-message {
+    position: absolute;
+
+    top: 680px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: 700px;
+
+    text-align: center;
+
+    font-size: 32px;
+    font-weight: bold;
+
+    color: #4b2b14;
+
+    white-space: nowrap;
+
+    z-index: 20;
+}
