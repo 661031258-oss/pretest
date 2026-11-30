@@ -7,7 +7,9 @@
 // ===============================
 
 const SCRIPT_URL =
-    "https://script.google.com/macros/s/AKfycbztqRgNNihTLgFFT076pehIQ0RezGLn2o_N1nG1yQ_uBFAPUpLqRY1zJTtK6SML_4c/exec";
+    "https://script.google.com/macros/s/AKfycbwn-fc-v89iR8FxS3kiSy6nserh_qHYF5pci8oAvF4x5QHzNSUVX1hMxV32OFZdQOvY/exec";
+
+    
 // ===============================
 // เสียงเอฟเฟกต์
 // ===============================
