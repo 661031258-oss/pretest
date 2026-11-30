@@ -873,14 +873,13 @@ function finishQuiz(timeUp = false) {
 }
 
 
-/* ======================================================
-   ส่งผลไป Google Sheets
-====================================================== */
+// ======================================================
+// ส่งคะแนนก่อนเรียนไป Google Sheets
+// ======================================================
 
 function sendResultToGoogleSheet(
-    finalScore,
-    finalTime,
-    timeUp
+    timeUp,
+    formattedTime
 ) {
 
     const data = {
@@ -891,14 +890,11 @@ function sendResultToGoogleSheet(
         classroom:
             localStorage.getItem("studentClass") || "",
 
-        testType:
-            "ก่อนเรียน",
+        testType: "ก่อนเรียน",
 
-        score:
-            finalScore,
+        score: score,
 
-        time:
-            finalTime
+        time: formattedTime
 
     };
 
@@ -917,12 +913,12 @@ function sendResultToGoogleSheet(
     })
     .then(() => {
 
-        console.log("ส่งข้อมูลก่อนเรียนเรียบร้อย");
+        console.log("ส่งคะแนนก่อนเรียนแล้ว");
 
     })
     .catch((error) => {
 
-        console.error("ส่งข้อมูลไม่สำเร็จ:", error);
+        console.error("ส่งคะแนนไม่สำเร็จ:", error);
 
     });
 
