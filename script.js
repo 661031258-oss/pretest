@@ -5,10 +5,9 @@
 // ===============================
 // Google Apps Script
 // ===============================
+
 const SCRIPT_URL =
-    "https://script.googleusercontent.com/macros/echo?user_content_key=AUkAhnSciKWF8r-McQ_Id9LGxpqZZYSuhrJzZykdUcVT1rfZAd9eEDwFUEH-DHUtg7906b8SvQPcmpQ48ARpTUGwGY3xa8U4zb8kaOYxsF4Sl0yrDbhbcGrdwj6x5cQ3a0y2VVW7pSehIRsGYvhA9mE9S5GzG66mTXQbFE5CO-44PwmBoA2QTzddv7Cpnxe_2zamju0n--OQNjRRkVui2vWr8uiqLDPd5JJTktfyYgf96xwar0uUCQh_pF9vPDVpCD6_eA1vLAn38j3nNESiQoA&lib=M9MNz4qLkokuHs1m8XUQJuiAZp2rWnKwY";
-
-
+    "https://script.google.com/macros/s/AKfycbztqRgNNihTLgFFT076pehIQ0RezGLn2o_N1nG1yQ_uBFAPUpLqRY1zJTtK6SML_4c/exec";
 // ===============================
 // เสียงเอฟเฟกต์
 // ===============================
