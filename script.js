@@ -6,7 +6,7 @@
 // Google Apps Script
 // ===============================
 const SCRIPT_URL =
-    "https://script.google.com/macros/s/AKfycbzFDjvVyxmArAkoRX27WOfJCJHcDQmlMaI5nQ6Ev-rlzi4awL7ooGG-pUdKD2t7lk6tSA/exec";
+    "https://script.googleusercontent.com/macros/echo?user_content_key=AUkAhnSciKWF8r-McQ_Id9LGxpqZZYSuhrJzZykdUcVT1rfZAd9eEDwFUEH-DHUtg7906b8SvQPcmpQ48ARpTUGwGY3xa8U4zb8kaOYxsF4Sl0yrDbhbcGrdwj6x5cQ3a0y2VVW7pSehIRsGYvhA9mE9S5GzG66mTXQbFE5CO-44PwmBoA2QTzddv7Cpnxe_2zamju0n--OQNjRRkVui2vWr8uiqLDPd5JJTktfyYgf96xwar0uUCQh_pF9vPDVpCD6_eA1vLAn38j3nNESiQoA&lib=M9MNz4qLkokuHs1m8XUQJuiAZp2rWnKwY";
 
 
 // ===============================
@@ -877,9 +877,14 @@ function finishQuiz(timeUp = false) {
 // ส่งคะแนนก่อนเรียนไป Google Sheets
 // ======================================================
 
+// ======================================================
+// ส่งคะแนนก่อนเรียนไป Google Sheets
+// ======================================================
+
 function sendResultToGoogleSheet(
-    timeUp,
-    formattedTime
+    finalScore,
+    finalTime,
+    timeUp
 ) {
 
     const data = {
@@ -892,9 +897,9 @@ function sendResultToGoogleSheet(
 
         testType: "ก่อนเรียน",
 
-        score: score,
+        score: finalScore,
 
-        time: formattedTime
+        time: finalTime
 
     };
 
@@ -912,14 +917,10 @@ function sendResultToGoogleSheet(
 
     })
     .then(() => {
-
         console.log("ส่งคะแนนก่อนเรียนแล้ว");
-
     })
     .catch((error) => {
-
         console.error("ส่งคะแนนไม่สำเร็จ:", error);
-
     });
 
 }
